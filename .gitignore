@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+frontend/.next/
+frontend/node_modules/
+frontend/.env.local
+
+postgres_data/
+*.log
+celerybeat-schedule*
