@@ -45,7 +45,7 @@ def with_creds(fn):
     async def wrapper(*args, **kwargs):
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "TrendingSignals/test"
             return await fn(*args, **kwargs)
 
@@ -69,7 +69,7 @@ class TestRedditTokenAuth:
         httpx_mock.add_response(json=token_response("fresh_token"))
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "test"
             source = RedditSource()
             source._token = None
@@ -86,7 +86,7 @@ class TestRedditTokenAuth:
 
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "test"
             token = await source._get_token()
             assert token == "cached_token"
@@ -99,7 +99,7 @@ class TestRedditTokenAuth:
 
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "test"
             token = await source._get_token()
             assert token == "new_token"
@@ -119,7 +119,7 @@ class TestRedditFetch:
 
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "test"
             topics = await source.fetch()
 
@@ -137,7 +137,7 @@ class TestRedditFetch:
 
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "test"
             topics = await source.fetch()
 
@@ -150,7 +150,7 @@ class TestRedditFetch:
 
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "test"
             topics = await source.fetch()
 
@@ -163,7 +163,7 @@ class TestRedditFetch:
 
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "test"
             topics = await source.fetch()
 
@@ -178,7 +178,7 @@ class TestRedditFetch:
 
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "test"
             topics = await source.fetch()
 
@@ -192,7 +192,7 @@ class TestRedditFetch:
 
         with patch("app.sources.reddit.settings") as mock_settings:
             mock_settings.reddit_client_id = "test_id"
-            mock_settings.reddit_client_secret = "test_secret"
+            mock_settings.reddit_client_secret = "mock"
             mock_settings.reddit_user_agent = "test"
             topics = await source.fetch()
 
